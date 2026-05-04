@@ -1,0 +1,27 @@
+{
+  "name": "dao-governance-system",
+  "version": "1.0.0",
+  "description": "BT2 Assignment 4 DAO and on-chain governance system built with Hardhat and OpenZeppelin.",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network sepolia",
+    "roles:local": "hardhat run scripts/checkRoles.js --network localhost",
+    "frontend": "http-server ./frontend -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "dotenv": "^16.5.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.9",
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.12",
+    "chai": "^4.5.0",
+    "ethers": "^6.15.0",
+    "hardhat": "^2.24.0",
+    "http-server": "^14.1.1"
+  }
+}

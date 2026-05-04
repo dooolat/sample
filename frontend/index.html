@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BT2 DAO Governance</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <p class="eyebrow">Blockchain Technologies 2</p>
+        <h1>DAO &amp; On-Chain Governance Dashboard</h1>
+        <p class="hero-copy">
+          Connect MetaMask, inspect voting power, delegate tokens, and cast votes on a proposal by
+          ID.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Wallet</h2>
+          <button id="connectButton" class="primary-button">Connect MetaMask</button>
+        </div>
+        <div class="grid two-columns">
+          <div class="stat">
+            <span class="label">Connection status</span>
+            <strong id="walletStatus">Not connected</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Network</span>
+            <strong id="networkStatus">Unknown</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Wallet address</span>
+            <strong id="accountAddress">-</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Governor contract</span>
+            <strong id="governorAddress">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Token Overview</h2>
+          <button id="refreshButton" class="secondary-button">Refresh Data</button>
+        </div>
+        <div class="grid three-columns">
+          <div class="card">
+            <span class="label">Token balance</span>
+            <strong id="tokenBalance">0.00 BT2G</strong>
+          </div>
+          <div class="card">
+            <span class="label">Voting power</span>
+            <strong id="votingPower">0.00 votes</strong>
+          </div>
+          <div class="card">
+            <span class="label">Delegate address</span>
+            <strong id="delegateAddress">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Delegate Votes</h2>
+        </div>
+        <form id="delegateForm" class="stacked-form">
+          <label for="delegateInput">Delegate to address</label>
+          <input
+            id="delegateInput"
+            type="text"
+            placeholder="0x1234... or your own address"
+            autocomplete="off"
+          />
+          <button type="submit" class="primary-button">Send Delegation</button>
+        </form>
+        <div class="tx-box">
+          <span class="label">Latest delegation transaction</span>
+          <code id="delegateTxHash">No transaction yet</code>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Proposal Lookup &amp; Voting</h2>
+        </div>
+        <form id="proposalForm" class="stacked-form">
+          <label for="proposalIdInput">Proposal ID</label>
+          <input id="proposalIdInput" type="text" placeholder="Paste a proposal ID" autocomplete="off" />
+          <button type="submit" class="secondary-button">Load Proposal</button>
+        </form>
+
+        <div class="grid two-columns proposal-grid">
+          <div class="card">
+            <span class="label">Proposal state</span>
+            <strong id="proposalState">Not loaded</strong>
+          </div>
+          <div class="card">
+            <span class="label">Voting snapshot block</span>
+            <strong id="proposalSnapshot">-</strong>
+          </div>
+          <div class="card">
+            <span class="label">Voting deadline block</span>
+            <strong id="proposalDeadline">-</strong>
+          </div>
+          <div class="card">
+            <span class="label">Treasury max transfer</span>
+            <strong id="treasuryLimit">-</strong>
+          </div>
+        </div>
+
+        <div class="vote-totals">
+          <div class="vote-pill">
+            <span class="label">Against</span>
+            <strong id="againstVotes">0.00</strong>
+          </div>
+          <div class="vote-pill">
+            <span class="label">For</span>
+            <strong id="forVotes">0.00</strong>
+          </div>
+          <div class="vote-pill">
+            <span class="label">Abstain</span>
+            <strong id="abstainVotes">0.00</strong>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button data-support="0" class="danger-button vote-button">Vote Against</button>
+          <button data-support="1" class="primary-button vote-button">Vote For</button>
+          <button data-support="2" class="secondary-button vote-button">Vote Abstain</button>
+        </div>
+
+        <div class="tx-box">
+          <span class="label">Latest vote transaction</span>
+          <code id="voteTxHash">No transaction yet</code>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Status Log</h2>
+        </div>
+        <p id="statusMessage" class="status-message">
+          Load <code>frontend/contracts.json</code> and connect MetaMask to begin.
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
